@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Agregar Cliente{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="fas fa-user-plus me-2"></i>Formulario para Agregar Cliente</h2>
+            </div>
+            <div class="card-body">
+                {% if error_message %}
+                    <div class="alert alert-danger">{{ error_message }}</div>
+                {% endif %}
+                <form method="POST" action="{% url 'agregar_cliente' %}">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre:</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="apellido" class="form-label">Apellido:</label>
+                        <input type="text" class="form-control" id="apellido" name="apellido" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label">Teléfono:</label>
+                        <input type="text" class="form-control" id="telefono" name="telefono" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email:</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    {# SELECTOR DE BOLETO #}
+                    <div class="mb-4">
+                        <label for="id_bol" class="form-label">Boleto Asociado:</label>
+                        <select class="form-select" id="id_bol" name="id_bol">
+                            <option value="">-- Seleccione Boleto (Opcional) --</option>
+                            {% for boleto in boletos %}
+                                <option value="{{ boleto.id_bol }}">ID: {{ boleto.id_bol }} | Tipo: {{ boleto.tipo }} | ${{ boleto.precio }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Asociar el cliente con el boleto comprado.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i> Guardar Cliente</button>
+                    <a href="{% url 'ver_cliente' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
